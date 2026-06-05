@@ -20,13 +20,22 @@ Domain-specific skill for SEIZ Creative Agency operations. Encodes agency proces
 Tier 1 (always load):
 - `knowledge/self/identity.md` — founder profile, ventures SSoT
 - `knowledge/self/communication.md` — AI collaboration model, response controls
-- `knowledge/self/mental_model.md` — mindset, decision heuristics, aesthetic opinions
+- `knowledge/self/mental_model.md` — mindset, decisional heuristics, aesthetic opinions
 
 Tier 2 (index router):
 - `knowledge/INDEX.md` — maps to Tier 3 business/legal profiles
 
 Tier 3 (load on demand via skill logic):
 - Business profiles, legal profiles, client profiles, vendor profiles
+
+## Project Context (seiz-brain)
+This skill reads/writes to the active brain repo at `$SEIZ_KNOWLEDGE_PATH/..`:
+- `PORTFOLIO.md` — project index, status, paths
+- `projects/<id>/BRAIN.md` — context, decisions, constraints
+- `projects/<id>/PROJECT_BRIEF.md` — scope and deliverables
+- `projects/<id>/PROGRESS.md` — current state and next steps
+- `projects/<id>/ASSETS.md` — asset map
+- `projects/<id>/<phase>/` — phase-specific briefs, progress, PRDs
 
 ## Agency Workflows
 
@@ -91,6 +100,7 @@ Monthly cycle:
 | `seiz handoff <project-path>` | Generate handoff documentation |
 | `seiz sync <project-path>` | Sync assets to Google Drive |
 | `seiz report <client> <month>` | Generate monthly performance report |
+| `seiz project <id> [--all]` | Load project context from brain (PORTFOLIO + BRAIN + PROGRESS + phases) |
 
 ## Upgrade Protocol
 
@@ -115,6 +125,7 @@ git pull origin main
 - `references/design-system.md` — SEIZ design system conventions
 - `references/qa-checklist.md` — Asset QA checklist
 - `references/backlog-grooming.md` — Retainer backlog process
+- `references/project-structure.md` — Brain repo project conventions & PORTFOLIO schema
 
 ## Templates
 
@@ -127,6 +138,7 @@ git pull origin main
 ## Scripts
 
 - `scripts/brand-audit.py` — Automated brand audit from URLs/assets
+- `scripts/project-loader.py` — Load project context from PORTFOLIO.md + BRAIN.md + PROGRESS.md + phases
 - `scripts/asset-pipeline.py` — Asset processing pipeline
 - `scripts/package-assets.py` — Delivery packaging
 - `scripts/gdrive-sync.py` — Google Drive asset sync
